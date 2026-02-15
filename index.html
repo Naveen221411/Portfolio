@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ventrapati Naveen Kumar — Portfolio</title>
+<style>
+  /* ======= Root variables ======= */
+  :root{
+    --maxw:1200px;
+    --bg-color-dark: linear-gradient(180deg,#071026,#071226);
+    --bg-color-light: linear-gradient(180deg,#f7fbff,#eef6ff);
+    --accent: #7c3aed;
+    --accent-2: #ff6b6b;
+    --muted: #9fb0c8;
+    --card: rgba(255,255,255,0.03);
+    --overlay: 0.48;
+    --heading-size: 34px;
+    --bg-image: url('https://picsum.photos/id/1015/1600/900');
+    --font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  /* default theme: dark. Add .theme-light on body to switch */
+  body{margin:0;font-family:var(--font-family);color:#eaf4ff;background:var(--bg-color-dark);-webkit-font-smoothing:antialiased;min-width:0}
+  body.theme-light{color:#0b1220;background:var(--bg-color-light)}
+  *{box-sizing:border-box}
+  a{color:inherit;text-decoration:none}
+
+  /* background layer (parallax) */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-3;
+    background-image:var(--bg-image);
+    background-size:cover;background-position:center center;background-repeat:no-repeat;
+    transform:translateZ(0);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background:linear-gradient(180deg, rgba(3,7,18,var(--overlay)), rgba(3,7,18,var(--overlay)));
+    pointer-events:none;
+  }
+
+  /* layout container */
+  .container{max-width:var(--maxw);margin:28px auto;padding:20px;position:relative;z-index:2}
+
+  /* header */
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;background:linear-gradient(135deg,var(--accent-2),var(--accent));color:white}
+  .nav{display:flex;gap:8px;align-items:center}
+  .btn{padding:8px 12px;border-radius:10px;background:rgba(224, 203, 203, 0.04);border:1px solid rgba(193, 179, 179, 0.03);font-weight:700;cursor:pointer}
+  body.theme-light .btn{background:rgba(0,0,0,0.04);border:1px solid rgba(0,0,0,0.06)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start}
+  @media (max-width:980px){.hero{grid-template-columns:1fr} }
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+  body.theme-light .card{background:rgba(255,255,255,0.85);border:1px solid rgba(10,10,10,0.04);box-shadow:none}
+  .intro h1{font-size:clamp(24px, calc(var(--heading-size) * 1px), 40px);margin:0;line-height:1.02;background:linear-gradient(90deg,var(--accent-2),var(--accent));-webkit-background-clip:text;color:transparent}
+  .lead{color:var(--muted);margin-top:8px}
+  .typed{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,'Roboto Mono';font-weight:700;margin-top:10px;color:#fff}
+  body.theme-light .typed{color:#123}
+
+  /* portrait */
+  .portrait{width:140px;height:140px;border-radius:999px;overflow:hidden;border:6px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,0.4)}
+  .portrait img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s;transform-origin:center}
+  .portrait.zoom img{transform:scale(1.04)}
+
+  /* main grid */
+  .grid{display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:18px}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:1000px){.projects{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.projects{grid-template-columns:1fr}}
+  .proj{background:rgba(255,255,255,0.02);border-radius:10px;padding:12px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column}
+  body.theme-light .proj{background:rgba(2,6,23,0.03)}
+  .proj img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+  .proj h4{margin:10px 0 6px 0}
+  .proj p{color:var(--muted);flex:1}
+
+  /* right column */
+  .right .card{position:sticky;top:28px}
+  .contact-card{padding:12px;border-radius:10px;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+  body.theme-light .contact-card{background:rgba(255,255,255,0.85);border:1px solid rgba(0,0,0,0.04)}
+  .skills-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .skill-pill{padding:8px 10px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03);font-weight:700}
+
+  /* contact form */
+  .contact-form{display:flex;flex-direction:column;gap:8px}
+  input,textarea,select{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:inherit;width:100%}
+  body.theme-light input,body.theme-light textarea{background:#fff;color:var(--font-color,#0b1220)}
+
+  /* customizer */
+  .customizer{position:fixed;left:18px;bottom:18px;z-index:80}
+  .gear{width:52px;height:52px;border-radius:999px;background:linear-gradient(135deg,var(--accent),#4f46e5);display:flex;align-items:center;justify-content:center;cursor:pointer;color:white;font-weight:800;box-shadow:0 12px 30px rgba(79,70,229,0.12)}
+  .panel{width:320px;background:rgba(3,7,18,0.9);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);backdrop-filter: blur(6px)}
+  .panel h4{margin:0 0 8px 0;color:white}
+  .preset-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .preset-grid img{width:100%;height:60px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent}
+  .preset-grid img.selected{outline:3px solid rgba(255,255,255,0.12);transform:scale(1.02)}
+  .control{display:flex;flex-direction:column;gap:6px;margin-top:8px;color:var(--muted)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:all .6s cubic-bezier(.2,.9,.3,1)}
+  .reveal.show{opacity:1;transform:none}
+
+  /* footer */
+  footer{text-align:center;color:var(--muted);margin-top:28px}
+
+  /* ensure no horizontal overflow */
+  html,body{overflow-x:hidden}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">VNK</div>
+        <div>
+          <div style="font-weight:800">Ventrapati Naveen Kumar</div>
+          <div style="font-size:13px;color:var(--muted)">Vijayawada, India · B.Tech CSE (2024)</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</button>
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+        <button class="btn" id="themeBtn">Theme</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card intro reveal" id="heroCard" style="display:flex;gap:18px;align-items:flex-start">
+        <div style="flex:1">
+          <div style="color:var(--muted);font-weight:700">Hi — I build delightful web apps ✨</div>
+          <h1>Ventrapati <span style="white-space:nowrap">Naveen Kumar</span></h1>
+          <div class="typed" id="typed" aria-hidden="false"></div>
+          <p class="lead">Recent Computer Science & Engineering graduate focused on Python full-stack development. I design and ship web apps using Django, Flask, and React — with readable code and thoughtful UX.</p>
+
+          <div style="margin-top:12px">
+            <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">See Projects</button>
+            <a class="btn" style="margin-left:8px" href="mailto:naveenkumarventrapati@gmail.com">Contact</a>
+          </div>
+
+          <div style="margin-top:16px;color:var(--muted);font-size:13px">
+            <strong>Location:</strong> Hyderabad, India<br>
+            <strong>Email:</strong> <a href="mailto:naveenkumarventrapati@gmail.com">naveenkumarventrapati@gmail.com</a><br>
+            <strong>Phone:</strong> <a href="tel:+919948510437">+91 99485 10437</a>
+          </div>
+        </div>
+
+        <div class="hero-right" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+          <div class="portrait zoom" id="portrait">
+            <!-- replace the data URL below with your real photo URL when you're ready -->
+            <img id="portraitImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='%237c3aed'/><text x='50%' y='50%' font-size='80' font-family='Arial' fill='white' text-anchor='middle' dominant-baseline='central'>VNK</text></svg>" alt="Portrait">
+          </div>
+          <div style="text-align:center">
+            <div style="font-weight:800">Ventrapati Naveen</div>
+            <div style="font-size:13px;color:var(--muted)">Python · Django · React</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card right reveal" style="align-self:start">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent-2),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:800;color:white">VNK</div>
+          <div>
+            <div style="font-weight:800">Ventrapati Naveen Kumar</div>
+            <div style="font-size:13px;color:var(--muted)">Full-Stack Developer</div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="contact-card" aria-labelledby="contact-label">
+          <div id="contact-label" style="font-weight:800">Contact</div>
+          <div class="contact-row" style="margin-top:8px"><strong>Email:</strong>&nbsp;<a href="mailto:naveenkumarventrapati@gmail.com">naveenkumarventrapati@gmail.com</a></div>
+          <div class="contact-row"><strong>Phone:</strong>&nbsp;<a href="tel:+919948510437">+91 99485 10437</a></div>
+          <div style="height:8px"></div>
+          <a class="btn" href="mailto:naveenkumarventrapati@gmail.com?subject=Hi%20Naveen">Contact Me</a>
+        </div>
+
+        <div style="height:12px"></div>
+        <div style="font-weight:800;margin-bottom:8px">Skills</div>
+        <div class="skills-grid">
+          <div class="skill-pill">Python</div>
+          <div class="skill-pill">Django</div>
+          <div class="skill-pill">Flask</div>
+          <div class="skill-pill">ReactJS</div>
+          <div class="skill-pill">MySQL</div>
+          <div class="skill-pill">Git</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MAIN GRID -->
+    <main class="grid">
+      <section class="card reveal" id="projects">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Projects</h3>
+          <div style="color:var(--muted)">Selected case-studies</div>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="projects" id="projectsGrid">
+          <!-- Project 1 -->
+          <article class="proj" data-delay="0.03">
+            <img src="https://res.cloudinary.com/dhj9s2goa/image/upload/v1755333028/1681731881702_wmktir.png" alt="Hospital Management">
+            <h4>Hospital Management App</h4>
+            <p class="muted">A role-based system (admin/doctor/patient) built with SQL. Features include appointment booking, doctor dashboard, patient records, and feedback. Focus: secure auth, data integrity, and responsive UI.</p>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <a class="btn" href="https://res.cloudinary.com/dhj9s2goa/video/upload/v1755337363/HealHub_Project_Demo_Video_walngk.mp4" target="_blank">Live demo</a>
+              <a class="btn" href="https://github.com/Naveen221411/Hospital-Management-System" target="_blank">Source</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="proj" data-delay="0.08">
+            <img src="https://res.cloudinary.com/dhj9s2goa/image/upload/v1755337379/compressed_cd02f18fc4435dfa45ecedc672ebc296_qkhwli.webp" alt="Expense Tracker">
+            <h4>Expense Tracker (PWA)</h4>
+            <p class="muted">Django REST backend with React frontend. JWT auth, CRUD for expenses, monthly reports, filters and PWA offline support. Emphasis on API security and performant UX.</p>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <a class="btn" href="#" target="_blank">Preview</a>
+              <a class="btn" href="#" target="_blank">Source</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="proj" data-delay="0.13">
+            <img src="https://res.cloudinary.com/dhj9s2goa/image/upload/v1755364494/512x512bb_gakuyt.jpg" alt="Bible Quote Generator">
+            <h4>Telugu Bible Quote Card Generator</h4>
+            <p class="muted">Client-side card generator with verse import, background customization, profile image support, and download. Built in HTML/CSS/JS with optimized canvas-based export.</p>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <a class="btn" href="#" target="_blank">Open tool</a>
+              <a class="btn" href="#" target="_blank">Source</a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="proj" data-delay="0.18">
+            <img src="https://res.cloudinary.com/dhj9s2goa/image/upload/v1755364613/sectionOne_zygcul.svg" alt="Metro Prototype">
+            <h4>Metro Ticket Booking — Prototype</h4>
+            <p class="muted">Frontend prototype in React: multi-ticket types, automatic time assignment, QR code generation, fare calculation, and coupon support. Built UI components for a smooth booking flow.</p>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <a class="btn" href="#" target="_blank">Preview</a>
+              <a class="btn" href="#" target="_blank">Source</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="right reveal">
+        <div class="card">
+          <h3 style="margin:0">Experience</h3>
+          <div style="height:8px"></div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="xp a">
+              <strong>Python Full Stack Intern — Kodnest Dream Factory</strong>
+              <div class="muted" style="font-size:13px">Hyderabad · Jan 2024 - Jun 2024</div>
+              <p class="muted">Built role-based access for hospital management, appointment workflows, and feedback features using Flask & SQL.</p>
+            </div>
+
+            <div class="xp b">
+              <strong>AWS Cloud Virtual Intern — Eduskills</strong>
+              <div class="muted" style="font-size:13px">Remote · Jan 2023 - Jun 2023</div>
+              <p class="muted">Hands-on cloud labs: EC2, S3, IAM basics and deployments.</p>
+            </div>
+
+            <div class="xp c">
+              <strong>Salesforce Developer Intern — SmartInterz</strong>
+              <div class="muted" style="font-size:13px">Remote · Jan 2022 - Jun 2022</div>
+              <p class="muted">CRM automation and custom components for sales workflows.</p>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+          <h4 style="margin:0">Education</h4>
+          <div class="muted" style="margin-top:8px">SRK Institute of Technology — B.Tech, Computer Science & Engineering (2020 - 2024)</div>
+          <div class="muted" style="margin-top:6px">SVLKranthi Junior College — Class 12th (2018 - 2020)</div>
+          <div class="muted" style="margin-top:6px">Pragathi E.M. High School — Class 10th (2017-2018) </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card reveal" style="margin-top:18px">
+      <h3 style="margin:0">Contact</h3>
+      <div style="height:12px"></div>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:20px">
+        <div>
+          <p class="muted">Open to internships and full-time roles. Send a message and I’ll reply quickly.</p>
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Demo submit — integrate EmailJS or backend endpoint')">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Your email" required />
+            <textarea id="message" rows="5" placeholder="Your message" required></textarea>
+            <div style="display:flex;gap:8px">
+              <button class="btn" type="submit">Send</button>
+              <button class="btn" type="button" onclick="copyEmail()">Copy Email</button>
+            </div>
+          </form>
+        </div>
+        <aside>
+          <div class="contact-card">
+            <div style="font-weight:800">Quick Info</div>
+            <div style="margin-top:8px"><strong>Email:</strong> <a href="mailto:naveenkumarventrapati@gmail.com">naveenkumarventrapati@gmail.com</a></div>
+            <div style="margin-top:6px"><strong>Phone:</strong> <a href="tel:+919948510437">+91 99485 10437</a></div>
+            <div style="margin-top:12px"><a class="btn" href="mailto:naveenkumarventrapati@gmail.com">Email Me</a></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© Ventrapati Naveen Kumar — Built with ❤️</div>
+    </footer>
+  </div>
+
+  <!-- Customizer UI -->
+  <div class="customizer" aria-hidden="false">
+    <div class="gear" id="gearBtn" title="Open customizer">⚙️</div>
+    <div class="panel" id="panel" style="display:none">
+      <h4>Customize</h4>
+
+      <div class="control">
+        <label style="font-size:13px;color:var(--muted)">Theme</label>
+        <select id="themeSelect">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label style="font-size:13px;color:var(--muted)">Background presets</label>
+        <div class="preset-grid" id="presetGrid">
+          <img src="https://picsum.photos/id/1015/800/400" data-src="https://picsum.photos/id/1015/1600/900" alt="">
+          <img src="https://picsum.photos/id/1025/800/400" data-src="https://picsum.photos/id/1025/1600/900" alt="">
+          <img src="https://picsum.photos/id/1039/800/400" data-src="https://picsum.photos/id/1039/1600/900" alt="">
+          <img src="https://picsum.photos/id/1043/800/400" data-src="https://picsum.photos/id/1043/1600/900" alt="">
+        </div>
+      </div>
+
+      <div class="control">
+        <label style="font-size:13px;color:var(--muted)">Custom background (URL)</label>
+        <input id="bgUrl" placeholder="https://example.com/image.jpg" />
+        <button id="applyBg" class="btn" style="margin-top:8px">Apply</button>
+      </div>
+
+      <div class="control">
+        <label style="font-size:13px;color:var(--muted)">Upload background</label>
+        <input id="bgUpload" type="file" accept="image/*" />
+      </div>
+
+      <div class="control">
+        <label style="font-size:13px;color:var(--muted)">Heading size</label>
+        <input id="fontRange" type="range" min="20" max="48" value="34" />
+      </div>
+
+      <div class="control">
+        <label style="font-size:13px;color:var(--muted)">Overlay opacity</label>
+        <input id="overlayRange" type="range" min="0.12" max="0.92" step="0.02" value="0.48" />
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button id="resetBtn" class="btn btn-ghost">Reset</button>
+        <button id="saveBtn" class="btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ---------- Helper: typing headline ---------- */
+const titles = ["Python Developer","Full-Stack Engineer","Tech Enthusiast","Django · React"];
+const typedEl = document.getElementById('typed');
+let ti=0, ci=0, forward=true;
+function tick(){
+  const w = titles[ti];
+  if(forward){ ci++; typedEl.textContent = w.slice(0,ci) + (ci%2?'|':''); if(ci===w.length){ forward=false; setTimeout(tick,900); return } }
+  else { ci--; typedEl.textContent = w.slice(0,ci) + (ci%2?'|':''); if(ci===0){ forward=true; ti=(ti+1)%titles.length } }
+  setTimeout(tick, forward?80:30);
+}
+tick();
+
+/* ---------- Reveal on scroll with IntersectionObserver ---------- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el = entry.target;
+      // stagger children with data-delay
+      el.classList.add('show');
+      if(el.querySelectorAll('[data-delay]').length){
+        el.querySelectorAll('[data-delay]').forEach((c,i)=>{
+          const delay = parseFloat(c.dataset.delay || 0) + (i*0.06);
+          c.style.transition = 'all .62s cubic-bezier(.2,.9,.3,1)';
+          c.style.transitionDelay = `${delay}s`;
+          c.classList.add('show');
+        });
+      }
+    }
+  });
+},{threshold:0.12});
+revealEls.forEach(e=>io.observe(e));
+
+/* ---------- Parallax (lightweight) ---------- */
+window.addEventListener('scroll', ()=>{
+  const y = window.pageYOffset || document.documentElement.scrollTop;
+  // move pseudo element background slightly
+  document.body.style.setProperty('--bg-pos', `${y * 0.35}px`);
+  // also set transform for before if needed by plugin; we set background-position via style:
+  document.body.style.setProperty('--bg-image-position', `${y * 0.35}px`);
+  // update before background position (some browsers read inline styles better)
+  document.body.style.backgroundPosition = `center ${y * 0.35}px`;
+});
+
+/* ---------- Customizer logic ---------- */
+const gearBtn = document.getElementById('gearBtn'), panel = document.getElementById('panel');
+gearBtn.addEventListener('click', ()=>{ panel.style.display = panel.style.display === 'block' ? 'none' : 'block'; });
+
+const themeSelect = document.getElementById('themeSelect');
+const presetGrid = document.getElementById('presetGrid');
+const bgUrlInput = document.getElementById('bgUrl');
+const applyBg = document.getElementById('applyBg');
+const bgUpload = document.getElementById('bgUpload');
+const fontRange = document.getElementById('fontRange');
+const overlayRange = document.getElementById('overlayRange');
+const saveBtn = document.getElementById('saveBtn');
+const resetBtn = document.getElementById('resetBtn');
+const themeBtn = document.getElementById('themeBtn');
+
+function setBg(url){
+  if(!url) return;
+  document.documentElement.style.setProperty('--bg-image', `url('${url}')`);
+  // sync to body::before via injected style below
+  document.body.style.backgroundPosition = 'center center';
+}
+function setTheme(t){
+  if(t === 'light') document.body.classList.add('theme-light');
+  else document.body.classList.remove('theme-light');
+}
+function setHeadingSize(v){ document.documentElement.style.setProperty('--heading-size', `${v}px`); }
+function setOverlay(v){ document.documentElement.style.setProperty('--overlay', v); }
+
+/* preset click */
+presetGrid.querySelectorAll('img').forEach(img=>{
+  img.addEventListener('click', ()=>{
+    presetGrid.querySelectorAll('img').forEach(i=>i.classList.remove('selected'));
+    img.classList.add('selected');
+    const src = img.dataset.src;
+    setBg(src);
+    bgUrlInput.value = src;
+  })
+});
+applyBg.addEventListener('click', ()=>{ const v = bgUrlInput.value.trim(); if(v) setBg(v); });
+bgUpload.addEventListener('change', e=>{
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => { setBg(ev.target.result); bgUrlInput.value = ''; };
+  reader.readAsDataURL(f);
+});
+fontRange.addEventListener('input', ()=> setHeadingSize(fontRange.value));
+overlayRange.addEventListener('input', ()=> setOverlay(overlayRange.value));
+
+function saveSettings(){
+  const settings = {
+    theme: themeSelect.value,
+    bg: bgUrlInput.value || document.querySelector('.preset-grid img.selected')?.dataset?.src || null,
+    overlay: overlayRange.value,
+    heading: fontRange.value
+  };
+  localStorage.setItem('portfolioSettings', JSON.stringify(settings));
+  applySettings(settings);
+  // small toast
+  const t = document.createElement('div'); t.textContent = 'Settings saved'; t.style.position='fixed'; t.style.bottom='22px'; t.style.right='22px'; t.style.padding='8px 12px'; t.style.background='rgba(0,0,0,0.7)'; t.style.color='white'; t.style.borderRadius='8px'; document.body.appendChild(t);
+  setTimeout(()=>t.remove(),1300);
+}
+function applySettings(s){
+  if(!s) return;
+  setTheme(s.theme || 'dark');
+  if(s.bg) setBg(s.bg);
+  setOverlay(s.overlay || getComputedStyle(document.documentElement).getPropertyValue('--overlay'));
+  setHeadingSize(s.heading || getComputedStyle(document.documentElement).getPropertyValue('--heading-size'));
+  // reflect UI
+  themeSelect.value = s.theme || 'dark';
+  fontRange.value = s.heading || 34;
+  overlayRange.value = s.overlay || 0.48;
+  bgUrlInput.value = s.bg || '';
+  presetGrid.querySelectorAll('img').forEach(img=> img.classList.toggle('selected', img.dataset.src === s.bg));
+}
+function loadSettings(){
+  const raw = localStorage.getItem('portfolioSettings');
+  if(raw) applySettings(JSON.parse(raw));
+  else {
+    setTheme('dark');
+    setOverlay(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--overlay')) || 0.48);
+    setHeadingSize(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--heading-size')) || 34);
+  }
+}
+saveBtn.addEventListener('click', saveSettings);
+resetBtn.addEventListener('click', ()=>{ localStorage.removeItem('portfolioSettings'); location.reload(); });
+
+themeBtn.addEventListener('click', ()=>{
+  const now = document.body.classList.toggle('theme-light'); themeSelect.value = now? 'light':'dark';
+  // store preference instantly
+  const s = JSON.parse(localStorage.getItem('portfolioSettings')||'{}'); s.theme = now? 'light':'dark'; localStorage.setItem('portfolioSettings', JSON.stringify(s));
+});
+
+loadSettings();
+
+/* ---------- ensure contact card readable (runtime style safety) ---------- */
+(function styleContact(){
+  const c = document.getElementById('contact');
+  if(c){
+    c.style.background = 'rgba(0,0,0,0.72)';
+    c.style.borderRadius = '12px';
+    c.style.padding = '26px';
+    c.style.boxShadow = '0 8px 30px rgba(2,6,23,0.6)';
+    c.style.zIndex = 4;
+  }
+})();
+
+/* ---------- utility ---------- */
+function copyEmail(){ navigator.clipboard?.writeText('naveenkumarventrapati@gmail.com').then(()=>alert('Email copied to clipboard')); }
+
+/* ---------- ensure body::before uses var properly ---------- */
+(function injectSyncStyle(){
+  const s = document.createElement('style');
+  s.textContent = `body::before{ background-image: var(--bg-image) !important; background-size: cover !important; background-position: center center !important; background-repeat: no-repeat !important; }`;
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
